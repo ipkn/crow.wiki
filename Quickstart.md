@@ -19,7 +19,7 @@ int main()
 }
 ```
 
-This is simplest web server using Crow. 
+This is the simplest web server using Crow. 
 
 Compile and run with following command:
 ```sh
