@@ -1,5 +1,7 @@
 Welcome to Crow wiki!
 
+Documentation in progress:
+
  * [[Installation]]
  * [[Quickstart]]
 
