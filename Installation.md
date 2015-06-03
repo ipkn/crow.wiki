@@ -17,4 +17,9 @@ g++ -O3 -std=c++11 server.cpp -lboost_thread -lboost_system -pthread
 g++ -O3 -std=c++11 server.cpp -lboost_thread_mt -lboost_system_mt -pthread # if linker cannot find boost_system, try this
 ```
 
+On OS X
+```sh
+g++ -O3 -std=c++14 server.cpp -lboost_thread-mt -lboost_system-mt -pthread
+```
+
 For better performance, it is recommended to use a custom memory allocator like `tcmalloc` or `jemalloc`
