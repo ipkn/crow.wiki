@@ -52,3 +52,36 @@ This is it. With just 5 Lines of code you made an random Middleware available. T
 
 
 ## Writing Middleware
+
+Writing an middleware isnt as difficult. Having an look into the CookieParser and the Examples might allready tell you the whole deal.
+
+Lets have a look at the absolute minimum of an Middleware skeleton:
+
+```cpp
+/** call it whatever u want, but do not use templates. it wont work **/
+struct Skeletor {
+    // skeletors member variables go here
+
+    Skeletor() {
+        // dont forget to init the members!
+    }
+
+    struct context {
+        // clients very private context. 
+        // everything from variables to methods goes here
+    }
+
+    /** use the namespace to avoid problems **/
+    void before_handle(crow::request& req, crow::response& res, context& ctx) {
+        // code that will run before the routing takes over
+    }
+
+    void after_handle(crow::request& /*req*/, crow::response& res, context& ctx) {
+        // code that will run aafter the routing takes over
+    }
+};
+```
+
+That is it. There only few things to keep in mind when writing an Middleware.
+* Never forget that the "Middleware" and the "Context" are two different areas. First brings the global functionality of the middleware any maybe, maybe some additional code that inits external libs, cross contexts and so one. But not more. Second contains the "whole world" of your client. 90% of the code should be here.
+* The global lifecycle is always before_handle, then whatever you do inside of the routing, then after_handle. If you want to bring infos to the user make sure to store it before his code is running. If you need to store something or clean up do it after the routing code was running.
