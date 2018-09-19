@@ -1,11 +1,11 @@
 ## Using Middleware
 
-### Using `context` to store informations
+### Using `context` to store information
 
 ### Sharing `context` across middlewares
 
 #### Using Lambas
-Many middlewares may depend on each other. For example just imagine an session mananger without cookies ... dont sounds right? Well. Then we need shared contexts in order to let the session middleware get access to the given cookies.
+Many middlewares may depend on each other. For example just imagine a session mananger without cookies... dont sounds right? Well. Then we need shared contexts in order to let the session middleware get access to the given cookies.
 
 There always many streets to rome but always the same problem. Since crow makes heavy usage of templates its almost impossible to make each middleware know each other without eighter rewriting the current (oct 2017) middleware api or running into an chicken-egg issue.
 
