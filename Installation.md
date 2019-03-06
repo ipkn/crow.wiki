@@ -10,7 +10,7 @@ Crow dependes on `boost` library for `asio` and other utilities.
 Use your package manager to install boost and don't forget to linking to `boost-thread` and `boost-system`.
 
 ```sh
-sudo apt-get install libboost-all-dev  # (Ubuntu)
+sudo apt install libboost-all-dev libssl-dev  # (Ubuntu)
 brew install boost  # (Mac)
 
 g++ -O3 -std=c++11 server.cpp -lboost_thread -lboost_system -pthread
